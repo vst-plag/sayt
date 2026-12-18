@@ -14,9 +14,9 @@
     theme: {
       extend: {
         colors: {
-          graphite: '#0B0F19',
-          emerald: { neon: '#10B981' },
-          sky: { neon: '#3B82F6' }
+          graphite: '#0D0A17',
+          emerald: { neon: '#EC4899' },
+          sky: { neon: '#A855F7' }
         },
         fontFamily: {
           sans: ['Manrope', 'Inter', 'system-ui', 'sans-serif']
@@ -27,13 +27,13 @@
 </script>
 <style>
   :root { color-scheme: dark; }
-  body { background-color: #0B0F19; }
+  body { background-color: #0D0A17; }
 
   .glow-emerald {
-    box-shadow: 0 0 18px rgba(16, 185, 129, .45), 0 0 48px rgba(16, 185, 129, .18);
+    box-shadow: 0 0 18px rgba(236, 72, 153, .45), 0 0 48px rgba(236, 72, 153, .18);
   }
   .glow-sky {
-    box-shadow: 0 0 18px rgba(59, 130, 246, .45), 0 0 48px rgba(59, 130, 246, .18);
+    box-shadow: 0 0 18px rgba(168, 85, 247, .45), 0 0 48px rgba(168, 85, 247, .18);
   }
   .card {
     background: rgba(255, 255, 255, 0.04);
@@ -43,8 +43,8 @@
   .card-hover { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
   .card-hover:hover {
     transform: translateY(-4px);
-    border-color: rgba(16, 185, 129, 0.4);
-    box-shadow: 0 12px 40px rgba(16, 185, 129, 0.12);
+    border-color: rgba(236, 72, 153, 0.4);
+    box-shadow: 0 12px 40px rgba(236, 72, 153, 0.12);
   }
 
   /* Анимированный «пульс» статуса */
@@ -52,7 +52,7 @@
   .pulse-dot::after {
     content: '';
     position: absolute; inset: 0; border-radius: 9999px;
-    background: rgba(16, 185, 129, .6);
+    background: rgba(236, 72, 153, .6);
     animation: ping 1.6s cubic-bezier(0, 0, .2, 1) infinite;
   }
   @keyframes ping {
@@ -89,11 +89,11 @@
 <div class="relative z-10">
 
   <!-- ============ ШАПКА ============ -->
-  <header class="sticky top-0 z-40 card !bg-[#0B0F19]/80 border-x-0 border-t-0">
+  <header class="sticky top-0 z-40 card !bg-[#0D0A17]/80 border-x-0 border-t-0">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="#" class="flex items-center gap-2.5">
         <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-neon to-sky-neon flex items-center justify-center glow-emerald">
-          <svg class="w-5 h-5 text-[#0B0F19]" fill="none" viewBox="0 0 24 24" stroke-width="2.4" stroke="currentColor">
+          <svg class="w-5 h-5 text-[#0D0A17]" fill="none" viewBox="0 0 24 24" stroke-width="2.4" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
           </svg>
         </span>
@@ -108,7 +108,7 @@
       </nav>
 
       <div class="flex items-center gap-3">
-        <a href="#pricing" class="hidden sm:inline-flex px-5 py-2.5 rounded-xl bg-emerald-neon text-[#0B0F19] text-sm font-bold glow-emerald hover:brightness-110 transition">
+        <a href="#pricing" class="hidden sm:inline-flex px-5 py-2.5 rounded-xl bg-emerald-neon text-[#0D0A17] text-sm font-bold glow-emerald hover:brightness-110 transition">
           Подключиться
         </a>
         <button id="burger" aria-label="Меню" class="md:hidden w-10 h-10 rounded-lg card flex items-center justify-center text-slate-300">
@@ -143,7 +143,7 @@
       </p>
       <div class="mt-9 flex flex-col sm:flex-row gap-4">
         <a href="https://t.me/vst_vpn_bot" target="_blank" rel="noopener"
-           class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-emerald-neon text-[#0B0F19] font-bold glow-emerald hover:brightness-110 transition">
+           class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-emerald-neon text-[#0D0A17] font-bold glow-emerald hover:brightness-110 transition">
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
             <path d="M21.9 4.6 18.8 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-.9.5l.3-4.6L18.2 7c.4-.3-.1-.5-.6-.2L7.3 13.2 2.8 11.8c-1-.3-1-1 .2-1.4l18-7c.8-.3 1.5.2 1.9 1.2Z"/>
           </svg>
@@ -312,17 +312,17 @@
     <h2 class="text-3xl sm:text-4xl font-extrabold text-white text-center tracking-tight">Подключение за <span class="text-sky-neon">3 шага</span></h2>
     <div class="mt-12 grid md:grid-cols-3 gap-6">
       <div class="card rounded-3xl p-7 text-center card-hover">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-emerald-neon to-sky-neon flex items-center justify-center text-[#0B0F19] text-xl font-extrabold glow-emerald">1</div>
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-emerald-neon to-sky-neon flex items-center justify-center text-[#0D0A17] text-xl font-extrabold glow-emerald">1</div>
         <h3 class="mt-5 font-bold text-white text-lg">Получите ключ в боте</h3>
         <p class="mt-2 text-sm text-slate-400">Откройте Telegram-бота VST VPN и оформите подписку — ключ придёт в течение минуты.</p>
       </div>
       <div class="card rounded-3xl p-7 text-center card-hover">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-sky-neon to-emerald-neon flex items-center justify-center text-[#0B0F19] text-xl font-extrabold glow-sky">2</div>
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-sky-neon to-emerald-neon flex items-center justify-center text-[#0D0A17] text-xl font-extrabold glow-sky">2</div>
         <h3 class="mt-5 font-bold text-white text-lg">Скачайте приложение</h3>
         <p class="mt-2 text-sm text-slate-400">v2rayNG, Streisand или Hiddify — для Android, iOS, Windows, macOS и Linux.</p>
       </div>
       <div class="card rounded-3xl p-7 text-center card-hover">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-emerald-neon to-sky-neon flex items-center justify-center text-[#0B0F19] text-xl font-extrabold glow-emerald">3</div>
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-emerald-neon to-sky-neon flex items-center justify-center text-[#0D0A17] text-xl font-extrabold glow-emerald">3</div>
         <h3 class="mt-5 font-bold text-white text-lg">Вставьте ключ и включите защиту</h3>
         <p class="mt-2 text-sm text-slate-400">Импортируйте ключ по ссылке и нажмите «Подключить» — готово за 10 секунд.</p>
       </div>
@@ -369,7 +369,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
       <div class="flex items-center gap-2">
         <span class="w-6 h-6 rounded-md bg-gradient-to-br from-emerald-neon to-sky-neon flex items-center justify-center">
-          <svg class="w-3.5 h-3.5 text-[#0B0F19]" fill="none" viewBox="0 0 24 24" stroke-width="2.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
+          <svg class="w-3.5 h-3.5 text-[#0D0A17]" fill="none" viewBox="0 0 24 24" stroke-width="2.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
         </span>
         <span>© 2026 VST VPN. Все права защищены.</span>
       </div>
@@ -393,7 +393,7 @@
       инструкцию по установке и сможете оплатить удобным способом.
     </p>
     <a href="https://t.me/vst_vpn_bot" target="_blank" rel="noopener"
-       class="mt-6 w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-emerald-neon text-[#0B0F19] font-bold glow-emerald hover:brightness-110 transition">
+       class="mt-6 w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-emerald-neon text-[#0D0A17] font-bold glow-emerald hover:brightness-110 transition">
       <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M21.9 4.6 18.8 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-.9.5l.3-4.6L18.2 7c.4-.3-.1-.5-.6-.2L7.3 13.2 2.8 11.8c-1-.3-1-1 .2-1.4l18-7c.8-.3 1.5.2 1.9 1.2Z"/></svg>
       Перейти в Telegram
     </a>
