@@ -264,7 +264,7 @@
       <!-- 1 месяц -->
       <div class="card card-hover rounded-3xl p-7 flex flex-col">
         <h3 class="text-lg font-bold text-white">1 месяц</h3>
-        <p class="mt-5 text-4xl font-extrabold text-white">105 ₽</p>
+        <p class="mt-5 text-4xl font-extrabold text-white">150 ₽</p>
         <p class="mt-1 text-xs text-slate-500">за весь период</p>
         <ul class="mt-6 space-y-3 text-sm text-slate-300 flex-1">
           <li class="flex gap-2"><span class="text-emerald-neon">✓</span> Безлимит трафика</li>
@@ -278,7 +278,7 @@
       <!-- 3 месяца -->
       <div class="card card-hover rounded-3xl p-7 flex flex-col">
         <h3 class="text-lg font-bold text-white">3 месяца</h3>
-        <p class="mt-5 text-4xl font-extrabold text-white">280 ₽</p>
+        <p class="mt-5 text-4xl font-extrabold text-white">400 ₽</p>
         <p class="mt-1 text-xs text-slate-500">за весь период</p>
         <ul class="mt-6 space-y-3 text-sm text-slate-300 flex-1">
           <li class="flex gap-2"><span class="text-emerald-neon">✓</span> Безлимит трафика</li>
@@ -294,7 +294,7 @@
       <div class="card rounded-3xl p-7 flex flex-col relative border-emerald-neon/50 glow-emerald md:-translate-y-3">
         <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-emerald-neon text-[#0B0F19] text-xs font-extrabold uppercase tracking-wide">Выгоднее всего</span>
         <h3 class="text-lg font-bold text-white">6 месяцев</h3>
-        <p class="mt-5 text-4xl font-extrabold text-white">490 ₽</p>
+        <p class="mt-5 text-4xl font-extrabold text-white">700 ₽</p>
         <p class="mt-1 text-xs text-slate-500">за весь период</p>
         <ul class="mt-6 space-y-3 text-sm text-slate-300 flex-1">
           <li class="flex gap-2"><span class="text-emerald-neon">✓</span> Безлимит трафика</li>
@@ -439,11 +439,11 @@
 
   /* ---------- Локации: сетка + имитация пинга ---------- */
   const locations = [
-    { name: 'Нидерланды', flag: '🇳🇱', ping: [12, 24] },
-    { name: 'Германия',   flag: '🇩🇪', ping: [18, 32] },
-    { name: 'Финляндия',  flag: '🇫🇮', ping: [22, 38] },
-    { name: 'США',        flag: '🇺🇸', ping: [85, 120] },
-    { name: 'Япония',     flag: '🇯🇵', ping: [95, 140] }
+    { code: 'DE', name: 'Германия',   flag: '🇩🇪', id: '#167823', left: 'осталось 1 дн.', ping: [18, 32] },
+    { code: 'FI', name: 'Финляндия',  flag: '🇫🇮', id: '#167824', left: 'осталось 2 дн.', ping: [22, 38] },
+    { code: 'NL', name: 'Нидерланды', flag: '🇳🇱', id: '#167825', left: 'осталось 2 дн.', ping: [12, 24] },
+    { code: 'AL', name: 'Албания',    flag: '🇦🇱', id: '#167826', left: 'осталось 3 дн.', ping: [35, 55] },
+    { code: 'PL', name: 'Польша',     flag: '🇵🇱', id: '#167827', left: 'осталось 6 дн.', ping: [25, 45] }
   ];
   const grid = document.getElementById('locationGrid');
   const pingResult = document.getElementById('pingResult');
@@ -453,9 +453,12 @@
     const btn = document.createElement('button');
     btn.className = 'card card-hover rounded-2xl p-5 text-left';
     btn.innerHTML = `
-      <span class="text-3xl">${loc.flag}</span>
-      <span class="block mt-3 font-bold text-white">${loc.name}</span>
-      <span class="block mt-1 text-xs text-slate-500">Нажмите, чтобы измерить пинг</span>`;
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-xs font-extrabold text-emerald-neon">${loc.code}</span>
+        <span class="text-2xl">${loc.flag}</span>
+      </div>
+      <span class="block mt-3 font-bold text-white">SecureNet ${loc.flag} ${loc.name}</span>
+      <span class="block mt-1 text-xs text-slate-500">${loc.id} · ${loc.left}</span>`;
     btn.addEventListener('click', () => {
       pingResult.classList.remove('hidden');
       pingText.textContent = `Проверяем ${loc.name}…`;
