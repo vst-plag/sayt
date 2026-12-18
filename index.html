@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureNet — быстрый и стабильный VPN</title>
+<meta name="description" content="SecureNet — современный VPN: протоколы VLESS/Reality, скорость до 1 Гбит/с, до 5 устройств, политика No-Logs.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          graphite: '#0B0F19',
+          emerald: { neon: '#10B981' },
+          sky: { neon: '#3B82F6' }
+        },
+        fontFamily: {
+          sans: ['Manrope', 'Inter', 'system-ui', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  :root { color-scheme: dark; }
+  body { background-color: #0B0F19; }
+
+  .glow-emerald {
+    box-shadow: 0 0 18px rgba(16, 185, 129, .45), 0 0 48px rgba(16, 185, 129, .18);
+  }
+  .glow-sky {
+    box-shadow: 0 0 18px rgba(59, 130, 246, .45), 0 0 48px rgba(59, 130, 246, .18);
+  }
+  .card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+  }
+  .card-hover { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(16, 185, 129, 0.4);
+    box-shadow: 0 12px 40px rgba(16, 185, 129, 0.12);
+  }
+
+  /* Анимированный «пульс» статуса */
+  .pulse-dot { position: relative; }
+  .pulse-dot::after {
+    content: '';
+    position: absolute; inset: 0; border-radius: 9999px;
+    background: rgba(16, 185, 129, .6);
+    animation: ping 1.6s cubic-bezier(0, 0, .2, 1) infinite;
+  }
+  @keyframes ping {
+    75%, 100% { transform: scale(2.4); opacity: 0; }
+  }
+
+  /* Плавающие частицы фона */
+  .blob { position: fixed; border-radius: 9999px; filter: blur(90px); opacity: .16; pointer-events: none; z-index: 0; }
+
+  /* Аккордеон FAQ */
+  .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  .faq-answer.open { grid-template-rows: 1fr; }
+  .faq-answer > div { overflow: hidden; }
+  .faq-icon { transition: transform .3s ease; }
+  .faq-icon.open { transform: rotate(45deg); }
+
+  /* Модальное окно */
+  .modal-backdrop { opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+  .modal-backdrop.show { opacity: 1; pointer-events: auto; }
+  .modal-panel { transform: translateY(16px) scale(.97); transition: transform .25s ease; }
+  .modal-backdrop.show .modal-panel { transform: translateY(0) scale(1); }
+
+  /* Мобильное меню */
+  .mobile-menu { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+  .mobile-menu.open { max-height: 320px; }
+</style>
+</head>
+<body class="font-sans text-slate-200 antialiased overflow-x-hidden">
+
+<!-- Фоновые свечения -->
+<div class="blob w-[480px] h-[480px] bg-emerald-neon top-[-120px] left-[-120px]"></div>
+<div class="blob w-[420px] h-[420px] bg-sky-neon bottom-[-100px] right-[-120px]"></div>
+
+<div class="relative z-10">
+
+  <!-- ============ ШАПКА ============ -->
+  <header class="sticky top-0 z-40 card !bg-[#0B0F19]/80 border-x-0 border-t-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-neon to-sky-neon flex items-center justify-center glow-emerald">
+          <svg class="w-5 h-5 text-[#0B0F19]" fill="none" viewBox="0 0 24 24" stroke-width="2.4" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+          </svg>
+        </span>
+        <span class="text-lg font-extrabold tracking-tight text-white">Secure<span class="text-emerald-neon">Net</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+        <a href="#features" class="hover:text-white transition-colors">Преимущества</a>
+        <a href="#locations" class="hover:text-white transition-colors">Локации</a>
+        <a href="#pricing" class="hover:text-white transition-colors">Тарифы</a>
+        <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#pricing" class="hidden sm:inline-flex px-5 py-2.5 rounded-xl bg-emerald-neon text-[#0B0F19] text-sm font-bold glow-emerald hover:brightness-110 transition">
+          Подключиться
+        </a>
+        <button id="burger" aria-label="Меню" class="md:hidden w-10 h-10 rounded-lg card flex items-center justify-center text-slate-300">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="mobile-menu md:hidden border-t border-white/5">
+      <nav class="px-6 py-4 flex flex-col gap-4 text-sm font-medium text-slate-300">
+        <a href="#features" class="hover:text-white">Преимущества</a>
+        <a href="#locations" class="hover:text-white">Локации</a>
+        <a href="#pricing" class="hover:text-white">Тарифы</a>
+        <a href="#faq" class="hover:text-white">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ ГЛАВНЫЙ ЭКРАН ============ -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-20 grid lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full card text-xs font-semibold text-emerald-neon mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-neon pulse-dot"></span>
+        Все системы работают стабильно
+      </div>
+      <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.12] text-white tracking-tight">
+        Быстрый и стабильный <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-neon to-sky-neon">доступ к интернету</span>
+      </h1>
+      <p class="mt-6 text-lg text-slate-400 leading-relaxed max-w-xl">
+        Современные протоколы шифрования, высокая скорость без потери пинга и подключение в 1 клик.
+      </p>
+      <div class="mt-9 flex flex-col sm:flex-row gap-4">
+        <a href="https://t.me/your_bot" target="_blank" rel="noopener"
+           class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-emerald-neon text-[#0B0F19] font-bold glow-emerald hover:brightness-110 transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M21.9 4.6 18.8 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-.9.5l.3-4.6L18.2 7c.4-.3-.1-.5-.6-.2L7.3 13.2 2.8 11.8c-1-.3-1-1 .2-1.4l18-7c.8-.3 1.5.2 1.9 1.2Z"/>
+          </svg>
+          Подключить в Telegram
+        </a>
+        <a href="#pricing"
+           class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl card font-bold text-white hover:border-sky-neon/50 glow-sky transition">
+          Выбрать тариф
+        </a>
+      </div>
+      <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-slate-500">
+        <span class="flex items-center gap-2"><span class="text-emerald-neon">✓</span> Без ограничений трафика</span>
+        <span class="flex items-center gap-2"><span class="text-emerald-neon">✓</span> No-Logs политика</span>
+        <span class="flex items-center gap-2"><span class="text-emerald-neon">✓</span> Поддержка 24/7</span>
+      </div>
+    </div>
+
+    <!-- Интерактивная карточка статуса -->
+    <div class="card rounded-3xl p-7 sm:p-9 relative overflow-hidden">
+      <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-emerald-neon/10 blur-3xl"></div>
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="w-3 h-3 rounded-full bg-emerald-neon pulse-dot"></span>
+          <span class="text-lg font-bold text-emerald-neon">Защищено</span>
+        </div>
+        <span class="text-xs font-medium px-3 py-1 rounded-full card text-slate-400">VLESS · Reality</span>
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 gap-4">
+        <div class="card rounded-2xl p-5">
+          <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Пинг</p>
+          <p class="mt-2 text-3xl font-extrabold text-white"><span id="heroPing">18</span> <span class="text-base font-semibold text-emerald-neon">мс</span></p>
+        </div>
+        <div class="card rounded-2xl p-5">
+          <p class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Скорость</p>
+          <p class="mt-2 text-3xl font-extrabold text-white">1 <span class="text-base font-semibold text-sky-neon">Гбит/с</span></p>
+        </div>
+      </div>
+
+      <div class="mt-6 card rounded-2xl p-5">
+        <div class="flex justify-between text-xs text-slate-500 mb-2 font-medium">
+          <span>Туннель активен</span><span id="tunnelUptime">00:14:52</span>
+        </div>
+        <div class="h-2 rounded-full bg-white/5 overflow-hidden">
+          <div id="tunnelBar" class="h-full rounded-full bg-gradient-to-r from-emerald-neon to-sky-neon transition-all duration-1000" style="width: 68%"></div>
+        </div>
+      </div>
+
+      <button id="heroToggle" class="mt-6 w-full py-3.5 rounded-xl bg-white/5 border border-white/10 font-bold text-white hover:border-emerald-neon/50 transition">
+        Отключить защиту
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ ПРЕИМУЩЕСТВА ============ -->
+  <section id="features" class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+    <h2 class="text-3xl sm:text-4xl font-extrabold text-white text-center tracking-tight">Почему <span class="text-emerald-neon">SecureNet</span></h2>
+    <p class="mt-4 text-center text-slate-400 max-w-xl mx-auto">Технологии, которые делают соединение быстрым, стабильным и незаметным.</p>
+
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="card card-hover rounded-2xl p-6">
+        <div class="w-11 h-11 rounded-xl bg-emerald-neon/15 flex items-center justify-center text-emerald-neon">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+        </div>
+        <h3 class="mt-5 font-bold text-white text-lg">Современные протоколы</h3>
+        <p class="mt-2 text-sm text-slate-400 leading-relaxed">VLESS и Reality — устойчивы к блокировкам и неотличимы от обычного трафика.</p>
+      </div>
+
+      <div class="card card-hover rounded-2xl p-6">
+        <div class="w-11 h-11 rounded-xl bg-sky-neon/15 flex items-center justify-center text-sky-neon">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/></svg>
+        </div>
+        <h3 class="mt-5 font-bold text-white text-lg">Скорость до 1 Гбит/с</h3>
+        <p class="mt-2 text-sm text-slate-400 leading-relaxed">Широкие каналы и минимум накладных расходов — скорость не режется.</p>
+      </div>
+
+      <div class="card card-hover rounded-2xl p-6">
+        <div class="w-11 h-11 rounded-xl bg-emerald-neon/15 flex items-center justify-center text-emerald-neon">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25"/></svg>
+        </div>
+        <h3 class="mt-5 font-bold text-white text-lg">До 5 устройств</h3>
+        <p class="mt-2 text-sm text-slate-400 leading-relaxed">Телефон, ноутбук, планшет и роутер — одна подписка на всю технику.</p>
+      </div>
+
+      <div class="card card-hover rounded-2xl p-6">
+        <div class="w-11 h-11 rounded-xl bg-sky-neon/15 flex items-center justify-center text-sky-neon">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C1.226 16.338 5.244 20.5 9.75 20.5c.966 0 1.9-.14 2.777-.402M6.75 6.75l10.5 10.5m-10.5-4.5 4.5-4.5"/></svg>
+        </div>
+        <h3 class="mt-5 font-bold text-white text-lg">Политика No-Logs</h3>
+        <p class="mt-2 text-sm text-slate-400 leading-relaxed">Мы не храним историю посещений, трафик и персональные данные клиентов.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ЛОКАЦИИ ============ -->
+  <section id="locations" class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+    <h2 class="text-3xl sm:text-4xl font-extrabold text-white text-center tracking-tight">Серверы по всему <span class="text-sky-neon">миру</span></h2>
+    <p class="mt-4 text-center text-slate-400 max-w-xl mx-auto">Нажмите на страну, чтобы проверить задержку до сервера.</p>
+
+    <div id="locationGrid" class="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+      <!-- страны генерируются скриптом -->
+    </div>
+
+    <div id="pingResult" class="mt-6 hidden text-center">
+      <span class="inline-flex items-center gap-2 card rounded-full px-5 py-2.5 text-sm font-semibold">
+        <span class="w-2 h-2 rounded-full bg-emerald-neon pulse-dot"></span>
+        <span id="pingText"></span>
+      </span>
+    </div>
+  </section>
+
+  <!-- ============ ТАРИФЫ ============ -->
+  <section id="pricing" class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+    <h2 class="text-3xl sm:text-4xl font-extrabold text-white text-center tracking-tight">Простые <span class="text-emerald-neon">тарифы</span></h2>
+    <p class="mt-4 text-center text-slate-400">Чем дольше период — тем выгоднее. Без скрытых платежей.</p>
+
+    <!-- Переключатель периода -->
+    <div class="mt-9 flex justify-center">
+      <div class="card rounded-full p-1.5 flex flex-wrap gap-1" id="periodSwitch">
+        <button data-period="1" class="period-btn active px-5 py-2 rounded-full text-sm font-bold transition">1 месяц</button>
+        <button data-period="3" class="period-btn px-5 py-2 rounded-full text-sm font-bold text-slate-400 hover:text-white transition">3 месяца <span class="text-emerald-neon">−15%</span></button>
+        <button data-period="12" class="period-btn px-5 py-2 rounded-full text-sm font-bold text-slate-400 hover:text-white transition">1 год <span class="text-emerald-neon">−30%</span></button>
+      </div>
+    </div>
+
+    <div class="mt-10 grid md:grid-cols-3 gap-6 items-stretch">
+      <!-- Базовый -->
+      <div class="card card-hover rounded-3xl p-7 flex flex-col">
+        <h3 class="text-lg font-bold text-white">Базовый</h3>
+        <p class="text-sm text-slate-500 mt-1">1 устройство</p>
+        <p class="mt-5"><span class="price text-4xl font-extrabold text-white" data-base="299">299</span> <span class="text-slate-500 font-medium">₽/мес</span></p>
+        <p class="total-line mt-1 text-xs text-slate-500"></p>
+        <ul class="mt-6 space-y-3 text-sm text-slate-300 flex-1">
+          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> 1 устройство</li>
+          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> Все локации</li>
+          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> До 1 Гбит/с</li>
+        </ul>
+        <button class="order-btn mt-7 w-full py-3 rounded-xl card font-bold text-white hover:border-emerald-neon/50 transition" data-plan="Базовый">Оформить</button>
+      </div>
+
+      <!-- Оптимальный -->
+      <div class="card rounded-3xl p-7 flex flex-col relative border-emerald-neon/50 glow-emerald md:-translate-y-3">
+        <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-emerald-neon text-[#0B0F19] text-xs font-extrabold uppercase tracking-wide">Популярный</span>
+        <h3 class="text-lg font-bold text-white">Оптимальный</h3>
+        <p class="text-sm text-slate-500 mt-1">5 устройств</p>
+        <p class="mt-5"><span class="price text-4xl font-extrabold text-white" data-base="499">499</span> <span class="text-slate-500 font-medium">₽/мес</span></p>
+        <p class="total-line mt-1 text-xs text-slate-500"></p>
+        <ul class="mt-6 space-y-3 text-sm text-slate-300 flex-1">
+          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> 5 устройств</li>
+          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> Все локации</li>
+          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> До 1 Гбит/с</li>
+          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> Приоритетная поддержка</li>
+        </ul>
+        <button class="order-btn mt-7 w-full py-3 rounded-xl bg-emerald-neon text-[#0B0F19] font-bold glow-emerald hover:brightness-110 transition" data-plan="Оптимальный">Оформить</button>
+      </div>
+
+      <!-- Семья -->
+      <div class="card card-hover rounded-3xl p-7 flex flex-col">
+        <h3 class="text-lg font-bold text-white">Семья</h3>
+        <p class="text-sm text-slate-500 mt-1">10 устройств</p>
+        <p class="mt-5"><span class="price text-4xl font-extrabold text-white" data-base="799">799</span> <span class="text-slate-500 font-medium">₽/мес</span></p>
+        <p class="total-line mt-1 text-xs text-slate-500"></p>
+        <ul class="mt-6 space-y-3 text-sm text-slate-300 flex-1">
+          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> 10 устройств</li>
+          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> Все локации</li>
+          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> До 1 Гбит/с</li>
+          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> Приоритетная поддержка</li>
+        </ul>
+        <button class="order-btn mt-7 w-full py-3 rounded-xl card font-bold text-white hover:border-sky-neon/50 transition" data-plan="Семья">Оформить</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ИНСТРУКЦИЯ ============ -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+    <h2 class="text-3xl sm:text-4xl font-extrabold text-white text-center tracking-tight">Подключение за <span class="text-sky-neon">3 шага</span></h2>
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <div class="card rounded-3xl p-7 text-center card-hover">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-emerald-neon to-sky-neon flex items-center justify-center text-[#0B0F19] text-xl font-extrabold glow-emerald">1</div>
+        <h3 class="mt-5 font-bold text-white text-lg">Получите ключ в боте</h3>
+        <p class="mt-2 text-sm text-slate-400">Откройте Telegram-бота и оформите подписку — ключ придёт в течение минуты.</p>
+      </div>
+      <div class="card rounded-3xl p-7 text-center card-hover">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-sky-neon to-emerald-neon flex items-center justify-center text-[#0B0F19] text-xl font-extrabold glow-sky">2</div>
+        <h3 class="mt-5 font-bold text-white text-lg">Скачайте приложение</h3>
+        <p class="mt-2 text-sm text-slate-400">v2rayNG, Streisand или Hiddify — для Android, iOS, Windows, macOS и Linux.</p>
+      </div>
+      <div class="card rounded-3xl p-7 text-center card-hover">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-emerald-neon to-sky-neon flex items-center justify-center text-[#0B0F19] text-xl font-extrabold glow-emerald">3</div>
+        <h3 class="mt-5 font-bold text-white text-lg">Вставьте ключ и включите защиту</h3>
+        <p class="mt-2 text-sm text-slate-400">Импортируйте ключ по ссылке и нажмите «Подключить» — готово за 10 секунд.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 py-20">
+    <h2 class="text-3xl sm:text-4xl font-extrabold text-white text-center tracking-tight">Частые <span class="text-emerald-neon">вопросы</span></h2>
+    <div class="mt-10 space-y-4" id="faqList">
+      <div class="card rounded-2xl overflow-hidden">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-white">
+          <span>Безопасно ли пользоваться VPN?</span>
+          <span class="faq-icon text-emerald-neon text-2xl font-light leading-none">+</span>
+        </button>
+        <div class="faq-answer"><div><p class="px-6 pb-5 text-sm text-slate-400 leading-relaxed">Да. Весь трафик шифруется по современным протоколам, а политика No-Logs означает, что мы не ведём никаких журналов вашей активности.</p></div></div>
+      </div>
+      <div class="card rounded-2xl overflow-hidden">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-white">
+          <span>Сильно ли падает скорость?</span>
+          <span class="faq-icon text-emerald-neon text-2xl font-light leading-none">+</span>
+        </button>
+        <div class="faq-answer"><div><p class="px-6 pb-5 text-sm text-slate-400 leading-relaxed">Практически нет: благодаря протоколам VLESS/Reality и каналам до 1 Гбит/с задержка обычно составляет 10–30 мс, а скорость остаётся близкой к максимальной.</p></div></div>
+      </div>
+      <div class="card rounded-2xl overflow-hidden">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-white">
+          <span>На скольких устройствах работает подписка?</span>
+          <span class="faq-icon text-emerald-neon text-2xl font-light leading-none">+</span>
+        </button>
+        <div class="faq-answer"><div><p class="px-6 pb-5 text-sm text-slate-400 leading-relaxed">Зависит от тарифа: «Базовый» — 1 устройство, «Оптимальный» — до 5, «Семья» — до 10 устройств одновременно.</p></div></div>
+      </div>
+      <div class="card rounded-2xl overflow-hidden">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-white">
+          <span>Что делать, если что-то не подключается?</span>
+          <span class="faq-icon text-emerald-neon text-2xl font-light leading-none">+</span>
+        </button>
+        <div class="faq-answer"><div><p class="px-6 pb-5 text-sm text-slate-400 leading-relaxed">Напишите нам в поддержку в Telegram — поможем с настройкой на любом устройстве, отвечаем круглосуточно.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ПОДВАЛ ============ -->
+  <footer class="border-t border-white/5 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-6 rounded-md bg-gradient-to-br from-emerald-neon to-sky-neon flex items-center justify-center">
+          <svg class="w-3.5 h-3.5 text-[#0B0F19]" fill="none" viewBox="0 0 24 24" stroke-width="2.6" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
+        </span>
+        <span>© 2026 SecureNet. Все права защищены.</span>
+      </div>
+      <a href="https://t.me/your_bot" target="_blank" rel="noopener" class="hover:text-emerald-neon transition-colors font-medium">Поддержка в Telegram →</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ МОДАЛЬНОЕ ОКНО ============ -->
+<div id="modal" class="modal-backdrop fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center px-4">
+  <div class="modal-panel card rounded-3xl max-w-md w-full p-8 relative">
+    <button id="modalClose" aria-label="Закрыть" class="absolute top-4 right-4 w-9 h-9 rounded-lg card flex items-center justify-center text-slate-400 hover:text-white transition">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+    </button>
+    <div class="w-12 h-12 rounded-2xl bg-emerald-neon/15 flex items-center justify-center text-emerald-neon glow-emerald">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M21.9 4.6 18.8 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-.9.5l.3-4.6L18.2 7c.4-.3-.1-.5-.6-.2L7.3 13.2 2.8 11.8c-1-.3-1-1 .2-1.4l18-7c.8-.3 1.5.2 1.9 1.2Z"/></svg>
+    </div>
+    <h3 class="mt-5 text-2xl font-extrabold text-white">Тариф «<span id="modalPlan">Оптимальный</span>»</h3>
+    <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+      Чтобы оформить подписку, перейдите в нашего Telegram-бота. Там вы получите персональный ключ доступа,
+      инструкцию по установке и сможете оплатить удобным способом.
+    </p>
+    <a href="https://t.me/your_bot" target="_blank" rel="noopener"
+       class="mt-6 w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-emerald-neon text-[#0B0F19] font-bold glow-emerald hover:brightness-110 transition">
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M21.9 4.6 18.8 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-.9.5l.3-4.6L18.2 7c.4-.3-.1-.5-.6-.2L7.3 13.2 2.8 11.8c-1-.3-1-1 .2-1.4l18-7c.8-.3 1.5.2 1.9 1.2Z"/></svg>
+      Перейти в Telegram
+    </a>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Мобильное меню ---------- */
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  /* ---------- Плавающий пинг и аптайм в главной карточке ---------- */
+  const heroPing = document.getElementById('heroPing');
+  setInterval(() => {
+    heroPing.textContent = 14 + Math.floor(Math.random() * 10); // 14–23 мс
+  }, 2000);
+
+  const uptimeEl = document.getElementById('tunnelUptime');
+  const bar = document.getElementById('tunnelBar');
+  let seconds = 14 * 60 + 52;
+  setInterval(() => {
+    seconds++;
+    const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
+    const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+    const s = String(seconds % 60).padStart(2, '0');
+    uptimeEl.textContent = `${h}:${m}:${s}`;
+    bar.style.width = (55 + (seconds % 40)) + '%';
+  }, 1000);
+
+  const heroToggle = document.getElementById('heroToggle');
+  let protectedOn = true;
+  heroToggle.addEventListener('click', () => {
+    protectedOn = !protectedOn;
+    heroToggle.textContent = protectedOn ? 'Отключить защиту' : 'Включить защиту';
+    heroToggle.classList.toggle('border-emerald-neon/60', protectedOn);
+  });
+
+  /* ---------- Локации: сетка + имитация пинга ---------- */
+  const locations = [
+    { name: 'Нидерланды', flag: '🇳🇱', ping: [12, 24] },
+    { name: 'Германия',   flag: '🇩🇪', ping: [18, 32] },
+    { name: 'Финляндия',  flag: '🇫🇮', ping: [22, 38] },
+    { name: 'США',        flag: '🇺🇸', ping: [85, 120] },
+    { name: 'Япония',     flag: '🇯🇵', ping: [95, 140] }
+  ];
+  const grid = document.getElementById('locationGrid');
+  const pingResult = document.getElementById('pingResult');
+  const pingText = document.getElementById('pingText');
+
+  locations.forEach(loc => {
+    const btn = document.createElement('button');
+    btn.className = 'card card-hover rounded-2xl p-5 text-left';
+    btn.innerHTML = `
+      <span class="text-3xl">${loc.flag}</span>
+      <span class="block mt-3 font-bold text-white">${loc.name}</span>
+      <span class="block mt-1 text-xs text-slate-500">Нажмите, чтобы измерить пинг</span>`;
+    btn.addEventListener('click', () => {
+      pingResult.classList.remove('hidden');
+      pingText.textContent = `Проверяем ${loc.name}…`;
+      const delay = 700 + Math.random() * 900;
+      setTimeout(() => {
+        const ms = loc.ping[0] + Math.floor(Math.random() * (loc.ping[1] - loc.ping[0]));
+        pingText.innerHTML = `${loc.flag} ${loc.name}: задержка <span class="text-emerald-neon">${ms} мс</span>`;
+      }, delay);
+    });
+    grid.appendChild(btn);
+  });
+
+  /* ---------- Тарифы: пересчёт цен ---------- */
+  const discounts = { 1: 0, 3: 0.15, 12: 0.30 };
+  const periodLabels = { 1: '1 месяц', 3: '3 месяца', 12: '12 месяцев' };
+  const periodBtns = document.querySelectorAll('.period-btn');
+
+  function updatePrices(period) {
+    periodBtns.forEach(b => {
+      const active = b.dataset.period === String(period);
+      b.classList.toggle('active', active);
+      b.classList.toggle('bg-emerald-neon', active);
+      b.classList.toggle('text-[#0B0F19]', active);
+      b.classList.toggle('text-slate-400', !active);
+    });
+    document.querySelectorAll('.price').forEach(el => {
+      const base = parseInt(el.dataset.base, 10);
+      const price = Math.round(base * (1 - discounts[period]));
+      el.textContent = price.toLocaleString('ru-RU');
+    });
+    document.querySelectorAll('.total-line').forEach(el => {
+      const price = el.closest('div').querySelector('.price');
+      const base = parseInt(price.dataset.base, 10);
+      const monthly = Math.round(base * (1 - discounts[period]));
+      el.textContent = period === '1' ? 'Оплата помесячно' : `Итого за период: ${(monthly * period).toLocaleString('ru-RU')} ₽`;
+    });
+  }
+  periodBtns.forEach(b => b.addEventListener('click', () => updatePrices(b.dataset.period)));
+  updatePrices(1);
+
+  /* ---------- Модальное окно оформления ---------- */
+  const modal = document.getElementById('modal');
+  const modalPlan = document.getElementById('modalPlan');
+  document.querySelectorAll('.order-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      modalPlan.textContent = btn.dataset.plan;
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeModal() {
+    modal.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  /* ---------- FAQ-аккордеон ---------- */
+  document.querySelectorAll('.faq-toggle').forEach(toggle => {
+    toggle.addEventListener('click', () => {
+      const item = toggle.parentElement;
+      const answer = item.querySelector('.faq-answer');
+      const icon = item.querySelector('.faq-icon');
+      const isOpen = answer.classList.contains('open');
+      // закрываем остальные
+      document.querySelectorAll('.faq-answer.open').forEach(a => a.classList.remove('open'));
+      document.querySelectorAll('.faq-icon.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) {
+        answer.classList.add('open');
+        icon.classList.add('open');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
