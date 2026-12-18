@@ -258,61 +258,50 @@
   <!-- ============ ТАРИФЫ ============ -->
   <section id="pricing" class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
     <h2 class="text-3xl sm:text-4xl font-extrabold text-white text-center tracking-tight">Простые <span class="text-emerald-neon">тарифы</span></h2>
-    <p class="mt-4 text-center text-slate-400">Чем дольше период — тем выгоднее. Без скрытых платежей.</p>
-
-    <!-- Переключатель периода -->
-    <div class="mt-9 flex justify-center">
-      <div class="card rounded-full p-1.5 flex flex-wrap gap-1" id="periodSwitch">
-        <button data-period="1" class="period-btn active px-5 py-2 rounded-full text-sm font-bold transition">1 месяц</button>
-        <button data-period="3" class="period-btn px-5 py-2 rounded-full text-sm font-bold text-slate-400 hover:text-white transition">3 месяца <span class="text-emerald-neon">−15%</span></button>
-        <button data-period="12" class="period-btn px-5 py-2 rounded-full text-sm font-bold text-slate-400 hover:text-white transition">1 год <span class="text-emerald-neon">−30%</span></button>
-      </div>
-    </div>
+    <p class="mt-4 text-center text-slate-400">Безлимитный трафик на всех тарифах. Чем дольше период — тем выгоднее.</p>
 
     <div class="mt-10 grid md:grid-cols-3 gap-6 items-stretch">
-      <!-- Базовый -->
+      <!-- 1 месяц -->
       <div class="card card-hover rounded-3xl p-7 flex flex-col">
-        <h3 class="text-lg font-bold text-white">Базовый</h3>
-        <p class="text-sm text-slate-500 mt-1">1 устройство</p>
-        <p class="mt-5"><span class="price text-4xl font-extrabold text-white" data-base="299">299</span> <span class="text-slate-500 font-medium">₽/мес</span></p>
-        <p class="total-line mt-1 text-xs text-slate-500"></p>
-        <ul class="mt-6 space-y-3 text-sm text-slate-300 flex-1">
-          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> 1 устройство</li>
-          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> Все локации</li>
-          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> До 1 Гбит/с</li>
-        </ul>
-        <button class="order-btn mt-7 w-full py-3 rounded-xl card font-bold text-white hover:border-emerald-neon/50 transition" data-plan="Базовый">Оформить</button>
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold text-white">1 месяц</h3>
+          <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M11.48 3.5c.16-.4.88-.4 1.04 0l2.12 5.11 5.52.44c.44.04.62.58.28.85l-4.2 3.6 1.28 5.38c.1.42-.34.74-.7.5L12 16.77l-4.72 2.72c-.36.23-.8-.08-.7-.5l1.28-5.38-4.2-3.6c-.34-.27-.16-.8.28-.85l5.52-.44 2.12-5.1Z"/></svg>
+        </div>
+        <p class="mt-5 flex items-baseline gap-2.5 flex-wrap">
+          <span class="text-lg font-semibold text-slate-500 line-through">150 ₽</span>
+          <span class="text-4xl font-extrabold text-white">105 ₽</span>
+        </p>
+        <p class="mt-2 text-sm text-slate-400">безлимит трафика · 3 устройства</p>
+        <button class="order-btn mt-7 w-full py-3 rounded-xl card font-bold text-white hover:border-emerald-neon/50 transition mt-auto" data-plan="1 месяц">Оформить</button>
       </div>
 
-      <!-- Оптимальный -->
-      <div class="card rounded-3xl p-7 flex flex-col relative border-emerald-neon/50 glow-emerald md:-translate-y-3">
-        <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-emerald-neon text-[#0B0F19] text-xs font-extrabold uppercase tracking-wide">Популярный</span>
-        <h3 class="text-lg font-bold text-white">Оптимальный</h3>
-        <p class="text-sm text-slate-500 mt-1">5 устройств</p>
-        <p class="mt-5"><span class="price text-4xl font-extrabold text-white" data-base="499">499</span> <span class="text-slate-500 font-medium">₽/мес</span></p>
-        <p class="total-line mt-1 text-xs text-slate-500"></p>
-        <ul class="mt-6 space-y-3 text-sm text-slate-300 flex-1">
-          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> 5 устройств</li>
-          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> Все локации</li>
-          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> До 1 Гбит/с</li>
-          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> Приоритетная поддержка</li>
-        </ul>
-        <button class="order-btn mt-7 w-full py-3 rounded-xl bg-emerald-neon text-[#0B0F19] font-bold glow-emerald hover:brightness-110 transition" data-plan="Оптимальный">Оформить</button>
+      <!-- 3 месяца -->
+      <div class="card card-hover rounded-3xl p-7 flex flex-col">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold text-white">3 месяца</h3>
+          <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M11.48 3.5c.16-.4.88-.4 1.04 0l2.12 5.11 5.52.44c.44.04.62.58.28.85l-4.2 3.6 1.28 5.38c.1.42-.34.74-.7.5L12 16.77l-4.72 2.72c-.36.23-.8-.08-.7-.5l1.28-5.38-4.2-3.6c-.34-.27-.16-.8.28-.85l5.52-.44 2.12-5.1Z"/></svg>
+        </div>
+        <p class="mt-5 flex items-baseline gap-2.5 flex-wrap">
+          <span class="text-lg font-semibold text-slate-500 line-through">400 ₽</span>
+          <span class="text-4xl font-extrabold text-white">280 ₽</span>
+        </p>
+        <p class="mt-2 text-sm text-slate-400">безлимит трафика · 3 устройства</p>
+        <button class="order-btn mt-7 w-full py-3 rounded-xl card font-bold text-white hover:border-emerald-neon/50 transition mt-auto" data-plan="3 месяца">Оформить</button>
       </div>
 
-      <!-- Семья -->
-      <div class="card card-hover rounded-3xl p-7 flex flex-col">
-        <h3 class="text-lg font-bold text-white">Семья</h3>
-        <p class="text-sm text-slate-500 mt-1">10 устройств</p>
-        <p class="mt-5"><span class="price text-4xl font-extrabold text-white" data-base="799">799</span> <span class="text-slate-500 font-medium">₽/мес</span></p>
-        <p class="total-line mt-1 text-xs text-slate-500"></p>
-        <ul class="mt-6 space-y-3 text-sm text-slate-300 flex-1">
-          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> 10 устройств</li>
-          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> Все локации</li>
-          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> До 1 Гбит/с</li>
-          <li class="flex gap-2"><span class="text-emerald-neon">✓</span> Приоритетная поддержка</li>
-        </ul>
-        <button class="order-btn mt-7 w-full py-3 rounded-xl card font-bold text-white hover:border-sky-neon/50 transition" data-plan="Семья">Оформить</button>
+      <!-- 6 месяцев -->
+      <div class="card rounded-3xl p-7 flex flex-col relative border-emerald-neon/50 glow-emerald">
+        <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-emerald-neon text-[#0B0F19] text-xs font-extrabold uppercase tracking-wide">Выгоднее всего</span>
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold text-white">6 месяцев</h3>
+          <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M11.48 3.5c.16-.4.88-.4 1.04 0l2.12 5.11 5.52.44c.44.04.62.58.28.85l-4.2 3.6 1.28 5.38c.1.42-.34.74-.7.5L12 16.77l-4.72 2.72c-.36.23-.8-.08-.7-.5l1.28-5.38-4.2-3.6c-.34-.27-.16-.8.28-.85l5.52-.44 2.12-5.1Z"/></svg>
+        </div>
+        <p class="mt-5 flex items-baseline gap-2.5 flex-wrap">
+          <span class="text-lg font-semibold text-slate-500 line-through">700 ₽</span>
+          <span class="text-4xl font-extrabold text-white">490 ₽</span>
+        </p>
+        <p class="mt-2 text-sm text-slate-400">безлимит трафика · 5 устройств</p>
+        <button class="order-btn mt-7 w-full py-3 rounded-xl bg-emerald-neon text-[#0B0F19] font-bold glow-emerald hover:brightness-110 transition mt-auto" data-plan="6 месяцев">Оформить</button>
       </div>
     </div>
   </section>
@@ -362,7 +351,7 @@
           <span>На скольких устройствах работает подписка?</span>
           <span class="faq-icon text-emerald-neon text-2xl font-light leading-none">+</span>
         </button>
-        <div class="faq-answer"><div><p class="px-6 pb-5 text-sm text-slate-400 leading-relaxed">Зависит от тарифа: «Базовый» — 1 устройство, «Оптимальный» — до 5, «Семья» — до 10 устройств одновременно.</p></div></div>
+        <div class="faq-answer"><div><p class="px-6 pb-5 text-sm text-slate-400 leading-relaxed">Зависит от тарифа: на «1 месяц» и «3 месяца» — 3 устройства, на «6 месяцев» — 5 устройств одновременно.</p></div></div>
       </div>
       <div class="card rounded-2xl overflow-hidden">
         <button class="faq-toggle w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-white">
@@ -476,34 +465,6 @@
     });
     grid.appendChild(btn);
   });
-
-  /* ---------- Тарифы: пересчёт цен ---------- */
-  const discounts = { 1: 0, 3: 0.15, 12: 0.30 };
-  const periodLabels = { 1: '1 месяц', 3: '3 месяца', 12: '12 месяцев' };
-  const periodBtns = document.querySelectorAll('.period-btn');
-
-  function updatePrices(period) {
-    periodBtns.forEach(b => {
-      const active = b.dataset.period === String(period);
-      b.classList.toggle('active', active);
-      b.classList.toggle('bg-emerald-neon', active);
-      b.classList.toggle('text-[#0B0F19]', active);
-      b.classList.toggle('text-slate-400', !active);
-    });
-    document.querySelectorAll('.price').forEach(el => {
-      const base = parseInt(el.dataset.base, 10);
-      const price = Math.round(base * (1 - discounts[period]));
-      el.textContent = price.toLocaleString('ru-RU');
-    });
-    document.querySelectorAll('.total-line').forEach(el => {
-      const price = el.closest('div').querySelector('.price');
-      const base = parseInt(price.dataset.base, 10);
-      const monthly = Math.round(base * (1 - discounts[period]));
-      el.textContent = period === '1' ? 'Оплата помесячно' : `Итого за период: ${(monthly * period).toLocaleString('ru-RU')} ₽`;
-    });
-  }
-  periodBtns.forEach(b => b.addEventListener('click', () => updatePrices(b.dataset.period)));
-  updatePrices(1);
 
   /* ---------- Модальное окно оформления ---------- */
   const modal = document.getElementById('modal');
